@@ -163,6 +163,7 @@ Detect by scanning for:
 - **Self-corrections:** speaker re-states the same opening within ~3 seconds. Pattern: `"I want — I wanted to..."`, `"It's a — it's an interesting..."`. Drop the earlier attempt + the gap.
 - **Restart preambles:** `"so basically what I'm saying is..."`, `"the point is..."`, `"let me start over..."`. Drop the preamble, keep the actual point.
 - **Verbatim repetitions:** speaker says same 3+ words twice in a row. Keep the cleaner take.
+- **Abandoned-sentence markers:** a sentence that trails into a retract marker (`wait,`, `sorry,`, `no —`, `scratch that`, `hold on`, `one sec`, `let me try that again`, `let me redo that`) was abandoned. Drop from the previous sentence boundary (period, question mark, or > 0.8s gap) through the marker; the next sentence is the clean take. This catches restarts that *don't* reuse the same opener, which the n-gram matching here and in 2d-bis misses. `actually,` counts only when it ends the abandoned sentence; mid-sentence it's a hedge (2c). List each one in the Step 3 plan like a retake group.
 
 Implementation hint: build a sliding-window fuzzy-match on consecutive word n-grams. When 3-gram similarity > 0.8 within a 3-second window, flag the earlier instance for removal.
 
